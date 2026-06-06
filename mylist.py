@@ -24,13 +24,95 @@ class MeraList:
         for i in range(self.n):
             st=st+str(self.A[i])+","
         return "["+st[:-1]+"]"
+    def __getitem__(self,index):
+        if index>self.n-1:
+            raise IndexError("index out of range")
+        elif index<0:
+            raise IndexError("invalid index")
+        else:
+            return self.A[index]
+    def pop(self):
+        if self.n!=0:
+            s=self.A[self.n-1]
+            self.n=self.n-1
+            return s
+        else:
+            raise IndexError("nothing to pop")
+    def clear(self):
+        self.n=0
+        self.size=1
+        self.A=self.create_array(self.size)
+    def find(self,element):
+        for i in range(self.n):
+            if self.A[i]==element:
+                return i
+        return -1
+    def insert(self,item,index):
+            if index<0 or index>self.n:
+                raise IndexError
+            if self.n==self.size:
+                self.resize(self.size+8)
+            for i in range(self.n,index,-1):
+                self.A[i]=self.A[i-1]
+            self.A[index]=item
+            self.n=self.n+1
+    def __delitem__(self,index):
+        if index<0 or index>=self.n:
+                raise IndexError
+        for i in range(index,self.n-1):
+            self.A[i]=self.A[i+1]
+        self.n=self.n-1
+    def remove(self,item):
+        i=self.find(item)
+        if i==-1:
+            raise ValueError("element not found")
+
+        self.__delitem__(i)
+    def min(self):
+        if self.n==0:
+            raise ValueError("empty list")
+        min=self.A[0]
+        for i in range(1,self.n):
+            if self.A[i]<min:
+                mini=self.A[i]
+        
+        return mini
+    def max(self):
+        if self.n==0:
+            raise ValueError("empty list")
+        maxi=self.A[0]
+        for i in range(1,self.n):
+            if self.A[i]>maxi:
+                maxi=self.A[i]
+        
+        return maxi
+    def sum(self):
+        summ=0
+        for i in range(self.n):
+            summ=summ+self.A[i]
+        return summ
+    def sort(self):
+        for j in range(self.n):
+            for i in range(1,self.n-j):
+                if self.A[i]<self.A[i-1]:
+                    s=self.A[i]
+                    self.A[i]=self.A[i-1] 
+                    self.A[i-1]=s
+    def __add__(self,other):
+        l=MeraList()
+        for i in range(self.n):
+            l.append(self.A[i])
+        for j in range(other.n):
+            l.append(other.A[j])
+        return l
 
 
-l=MeraList()
-print(len(l))
-print(l)
-l.append(1)
-l.append(2)
-l.append("hello")
-print(len(l))
-print(l)
+
+
+
+              
+
+
+
+
+
