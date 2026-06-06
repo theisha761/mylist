@@ -25,9 +25,27 @@ class MeraList:
             st=st+str(self.A[i])+","
         return "["+st[:-1]+"]"
     def __getitem__(self,index):
+        if isinstance(index,slice):
+            start=index.start
+            stop=index.stop
+            if start is None:
+                start=0
+            if stop is None:
+                stop=self.n
+            if start<0 :
+                start=self.n+start
+            if stop<0:
+                stop=self.n+stop
+            l=MeraList()
+            for i in range(start,stop):
+                l.append(self.A[i])
+            return l
+
         if index>self.n-1:
             raise IndexError("index out of range")
         elif index<0:
+            if self.n+index>=0:
+                return(self.A[self.n+index])
             raise IndexError("invalid index")
         else:
             return self.A[index]
@@ -71,9 +89,9 @@ class MeraList:
     def min(self):
         if self.n==0:
             raise ValueError("empty list")
-        min=self.A[0]
+        mini=self.A[0]
         for i in range(1,self.n):
-            if self.A[i]<min:
+            if self.A[i]<mini:
                 mini=self.A[i]
         
         return mini
@@ -105,6 +123,14 @@ class MeraList:
         for j in range(other.n):
             l.append(other.A[j])
         return l
+    def extend(self,other):
+        for i in range(other.n):
+            self.append(other.A[i])
+    def merge(self,other):
+        c=self+other
+        c.sort()
+        return c
+
 
 
 
